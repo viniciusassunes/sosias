@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia da apresentação</title>
+<meta name="claude:search" content="Prévia de uma apresentação de humor: cada slide põe a foto de um colaborador ao lado da foto de um sósia famoso, sob o título Com quem se parece? Segundo a Inteligência Artificial. Página só para ver, com capa e um slide por pessoa em fundo escuro e destaque verde-menta.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE só para ver: a apresentação como vai ser projetada
+   IDEA a sala escura do evento, slides um embaixo do outro
+   PICTURE os próprios slides 16:9
+   COLOUR fundo preto, verde-menta #b8f5d0 da "IA"
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT uma coluna de slides; aviso curto no topo */
+:root{--mint:#b8f5d0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#0b0b0b;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.pv{background:#0b0b0b;color:#fff;padding:24px max(5vw,16px) 40px}
+.pv .in{max-width:900px;margin:0 auto;display:grid;gap:28px}
+.pv .hd{background:var(--mint);color:#0b0b0b;border-radius:12px;padding:14px 16px;font-size:16px}
+.slide{position:relative;aspect-ratio:16/9;background:#161616;color:#fff;border-radius:12px;overflow:hidden;container-type:inline-size;border:1px solid #2a2a2a}
+.slide .ttl{position:absolute;left:5%;right:22%;top:6%;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:4.2cqw;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}
+.slide .ttl em{font-style:normal;color:var(--mint);display:block;font-size:.6em;margin-top:.35em}
+.slide .brand{position:absolute;right:5%;top:7%;font-size:1.4cqw;color:#9a9a9a}
+.pair{position:absolute;left:5%;right:5%;top:27%;bottom:7%;display:grid;grid-template-columns:1fr auto 1fr;gap:3cqw}
+.ph{position:relative;background:#222;border-radius:1.2cqw;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.ph .lb{position:absolute;left:0;right:0;bottom:0;padding:1.4cqw 1.6cqw;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:1.9cqw;font-weight:600}
+.ph .lb span{display:block;font-size:1.4cqw;font-weight:400;color:var(--mint)}
+.ph .em{display:grid;place-content:center;height:100%;font-size:2cqw;color:#999;text-align:center;padding:2cqw}
+.mid{display:flex;align-items:center}
+.seal{width:13cqw;aspect-ratio:1;border-radius:50%;background:var(--mint);color:#0b0b0b;display:grid;place-content:center;text-align:center;font-family:"Space Grotesk",sans-serif}
+.seal b{font-size:4cqw;line-height:1}.seal span{font-size:1.3cqw;font-family:Inter,sans-serif}
+.cover{display:grid;place-content:center;text-align:center;padding:6%}
+.cover .big{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:7cqw;line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+.cover .big em{font-style:normal;color:var(--mint);display:block;font-size:.55em;margin-top:.3em}
+.cover p{font-size:2cqw;color:#bdbdbd;margin:2cqw 0 0}
+
+.pv{padding-top:24px}
+.note{font-size:14px;color:#a5a5a5;margin:0}
+</style>
+</head>
+<body>
+<section class="pv"><div class="in"><p class="note">Prévia ilustrativa. Na versão final entram as fotos escolhidas para cada pessoa.</p><div id="slides" style="display:grid;gap:28px"></div></div></section>
+<script>
+{
+const P=[{"id": "p01", "name": "Augusto (Guto)", "self": [{"img": "img/p01-s1.jpg", "file": "Augusto 2.jpg"}], "opts": [{"img": "img/p01-o1.jpg", "file": "opcao1-Maradona jovem.jpg"}, {"img": "img/p01-o2.jpg", "file": "opcao2-Fabiano Cesar Menotti.png"}]}, {"id": "p02", "name": "Dona Vera", "self": [{"img": "img/p02-s1.jpg", "file": "2.jpg"}], "opts": [{"img": "img/p02-o1.jpg", "file": "opcao1.png"}, {"img": "img/p02-o2.jpg", "file": "opcao2.png"}, {"img": "img/p02-o3.jpg", "file": "opcao3.jpg"}]}, {"id": "p03", "name": "Eliane", "self": [{"img": "img/p03-s1.jpg", "file": "Eliane.jpg"}], "opts": [{"img": "img/p03-o1.jpg", "file": "dira-paes-h56viwls.webp"}]}, {"id": "p04", "name": "Jackson de Toni", "self": [{"img": "img/p04-s1.jpg", "file": "1-JACKSON DE TONI.png"}, {"img": "img/p04-s2.jpg", "file": "2-formato p autores 13.png"}], "opts": [{"img": "img/p04-o1.jpg", "file": "opcao1-000_32MD3P7.webp"}, {"img": "img/p04-o2.jpg", "file": "opcao2-images-1.jpg"}]}, {"id": "p05", "name": "Jéssica", "self": [{"img": "img/p05-s1.jpg", "file": "Jess 1.jpg"}], "opts": [{"img": "img/p05-o1.jpg", "file": "opcao1.webp"}, {"img": "img/p05-o2.jpg", "file": "opcao2.jpg"}, {"img": "img/p05-o3.jpg", "file": "opcao3.png"}]}, {"id": "p06", "name": "Leandro", "self": [{"img": "img/p06-s1.jpg", "file": "Leandro 4.jpg"}], "opts": [{"img": "img/p06-o1.jpg", "file": "opcao1-450_1000.jpg"}, {"img": "img/p06-o2.jpg", "file": "opcao2-download.jpg"}, {"img": "img/p06-o3.jpg", "file": "opcao3-rodrigo lombardi.jpg"}, {"img": "img/p06-o4.jpg", "file": "opcao4-5qHNjhtjMD4YWH3UP0rm4tKwxCL.webp"}]}, {"id": "p07", "name": "Neide", "self": [{"img": "img/p07-s1.jpg", "file": "Neide.jpg"}], "opts": [{"img": "img/p07-o1.jpg", "file": "opcao1.jpg"}, {"img": "img/p07-o2.jpg", "file": "opcao2.png"}]}, {"id": "p08", "name": "Nikolas", "self": [{"img": "img/p08-s1.jpg", "file": "Nikolas-01.png"}], "opts": [{"img": "img/p08-o1.jpg", "file": "opcao1.jpg"}, {"img": "img/p08-o2.jpg", "file": "opcao2.webp"}]}, {"id": "p09", "name": "Olavo", "self": [{"img": "img/p09-s1.jpg", "file": "Olavo-01.png"}], "opts": [{"img": "img/p09-o1.jpg", "file": "opcao1-6a998114.jpg"}, {"img": "img/p09-o2.jpg", "file": "opcao2-0985270.jpg"}, {"img": "img/p09-o3.jpg", "file": "opcao3-images.jpg"}, {"img": "img/p09-o4.jpg", "file": "opcao4-marcelo-tas.jpg"}]}, {"id": "p10", "name": "Olmo", "self": [{"img": "img/p10-s1.jpg", "file": "Olmo-01.png"}], "opts": [{"img": "img/p10-o1.jpg", "file": "opcao1-images.jpg"}, {"img": "img/p10-o2.jpg", "file": "opcao2-Marcelo Cerrado.jpg"}, {"img": "img/p10-o3.jpg", "file": "opcao3-serlin.webp"}, {"img": "img/p10-o4.jpg", "file": "opcao4-olmo.webp"}]}, {"id": "p11", "name": "Randall", "self": [{"img": "img/p11-s1.jpg", "file": "Randall 1.jpg"}], "opts": [{"img": "img/p11-o1.jpg", "file": "716o0qScKpL.jpg"}]}, {"id": "p12", "name": "Ricardo", "self": [{"img": "img/p12-s1.jpg", "file": "Ricardo 2.jpg"}], "opts": [{"img": "img/p12-o1.jpg", "file": "Captura 20.38.30.png"}]}, {"id": "p13", "name": "Ronaldo", "self": [{"img": "img/p13-s1.jpg", "file": "Ronaldo_2.png"}], "opts": [{"img": "img/p13-o1.jpg", "file": "Cafu.webp"}]}, {"id": "p14", "name": "Samy", "self": [{"img": "img/p14-s1.jpg", "file": "SAMY 4.jpg"}], "opts": [{"img": "img/p14-o1.jpg", "file": "opcao1-Danny DeVito.jpg"}, {"img": "img/p14-o2.jpg", "file": "opcao2-galvao.webp"}, {"img": "img/p14-o3.jpg", "file": "opcao3-images.jpg"}, {"img": "img/p14-o4.jpg", "file": "opcao4-galvao-livro.jpg"}]}, {"id": "p15", "name": "Sérgio", "self": [{"img": "img/p15-s1.jpg", "file": "Sergio 1.jpg"}], "opts": [{"img": "img/p15-o1.jpg", "file": "7f363d58.jpg"}]}, {"id": "p16", "name": "Talita", "self": [{"img": "img/p16-s1.jpg", "file": "Talita 4.jpg"}], "opts": [{"img": "img/p16-o1.jpg", "file": "01_0bc7c0.webp"}]}, {"id": "p17", "name": "Vandete", "self": [{"img": "img/p17-s1.jpg", "file": "Vandete 5.jpg"}], "opts": [{"img": "img/p17-o1.jpg", "file": "ESCOLHIDA.jpg"}]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const first=n=>n.split(' (')[0];
+const pct=i=>[97,94,99,91,96,88,93,98,95,92,97,90,94,99,96,93,95][i%17];
+const slide=(p,i)=>`<div class="slide"><div class="brand">${i+1}/${P.length}</div><div class="ttl">Com quem se parece? <em>Segundo a Inteligência Artificial</em></div><div class="pair"><div class="ph"><img src="${p.self[0].img}" alt="" loading="lazy"><div class="lb"><span>Colaborador</span>${esc(first(p.name))}</div></div><div class="mid"><div class="seal"><b>${pct(i)}%</b><span>de semelhança</span></div></div><div class="ph"><img src="${p.opts[0].img}" alt="" loading="lazy"><div class="lb"><span>Segundo a IA</span>Sósia famoso</div></div></div></div>`;
+document.getElementById('slides').innerHTML=`<div class="slide cover"><div class="big">Com quem se parece? <em>Segundo a Inteligência Artificial</em></div><p>Uma análise 100% científica* da nossa equipe</p><p style="font-size:1.4cqw">*não é</p></div>`+P.map(slide).join('');
+}
+</script>
+</body>
+</html>

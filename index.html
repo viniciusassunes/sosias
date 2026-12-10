@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1">
+   <title>Escolha os sósias</title>
+   <meta name="claude:search"
+      content="Página simples para escolher, pessoa por pessoa, qual foto de famoso entra ao lado da foto do colaborador numa apresentação de humor chamada Com quem se parece? Segundo a Inteligência Artificial. Um cartão por pessoa, toque para marcar, a página avança sozinha e no fim envia as escolhas por WhatsApp. Visual verde-menta, branco e preto.">
+   <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap">
+   <style>
+      /* VOICE simples e direto, para gerentes com pouco tempo
+   IDEA uma cédula de votação: um cartão por pessoa, uma pergunta por vez, toque para marcar
+   PICTURE as próprias fotos, grandes, com o marcador de escolha
+   COLOUR fundo neutro, cartões, verde-menta #b8f5d0 para o que está feito, âmbar para o que falta
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT uma coluna de cartões; barra fixa embaixo com o progresso e uma única ação */
+      :root {
+         color-scheme: light dark;
+         --bg: light-dark(#f2f3f2, #0b0b0b);
+         --card: light-dark(#fff, #171717);
+         --ink: light-dark(#111, #f2f2f2);
+         --mut: light-dark(#5b5b5b, #a5a5a5);
+         --line: light-dark(#e1e3e1, #2c2c2c);
+         --mint: #b8f5d0;
+         --mintd: #13a157;
+         --amb: #ffe1a8
+      }
+
+      :root[data-theme=light] {
+         color-scheme: light
+      }
+
+      :root[data-theme=dark] {
+         color-scheme: dark
+      }
+
+      * {
+         box-sizing: border-box;
+         min-width: 0
+      }
+
+      html,
+      body {
+         margin: 0
+      }
+
+      body {
+         background: var(--bg);
+         color: var(--ink);
+         font: 17px/1.5 Inter, system-ui, sans-serif;
+         overflow-x: clip;
+         padding-bottom: 120px
+      }
+
+      h1,
+      h2,
+      h3 {
+         font-family: "Space Grotesk", Inter, sans-serif;
+         letter-spacing: -.02em;
+         line-height: 1.1;
+         margin: 0;
+         text-wrap: balance
+      }
+
+      [hidden] {
+         display: none !important
+      }
+
+      .top {
+         background: var(--mint);
+         color: #0b0b0b;
+         padding: clamp(24px, 4vw, 44px) max(5vw, 16px)
+      }
+
+      .top div {
+         max-width: 860px;
+         margin: 0 auto
+      }
+
+      .top h1 {
+         font-size: clamp(30px, 4.4vw, 46px)
+      }
+
+      main {
+         max-width: 860px;
+         margin: 0 auto;
+         padding: 20px max(4vw, 12px)
+      }
+
+      .card {
+         background: var(--card);
+         border: 2px solid var(--line);
+         border-radius: 18px;
+         padding: clamp(16px, 3vw, 28px);
+         margin-bottom: 20px;
+         scroll-margin-top: 12px
+      }
+
+      .card.ok {
+         border-color: var(--mintd)
+      }
+
+      .meta {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         gap: 8px;
+         margin-bottom: 10px;
+         font-size: 14px;
+         color: var(--mut)
+      }
+
+      .st {
+         font: 600 14px Inter, sans-serif;
+         padding: 3px 12px;
+         border-radius: 999px;
+         white-space: nowrap
+      }
+
+      .st.no {
+         background: var(--amb);
+         color: #5a3b00
+      }
+
+      .st.ok {
+         background: var(--mint);
+         color: #0b5a2e
+      }
+
+      h2 {
+         font-size: clamp(22px, 3vw, 30px)
+      }
+
+      h2 b,
+      h3 b {
+         background: var(--mint);
+         color: #0b0b0b;
+         padding: 0 6px;
+         border-radius: 4px
+      }
+
+      .hint {
+         font-size: 15px;
+         color: var(--mut);
+         margin: 6px 0 0
+      }
+
+      .g {
+         display: grid;
+         grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+         gap: 16px;
+         align-items: start;
+         margin-top: 16px
+      }
+
+      .me {
+         border-radius: 12px;
+         overflow: hidden;
+         position: relative;
+         aspect-ratio: 3/4;
+         background: var(--line)
+      }
+
+      .me img,
+      .o img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+         object-position: center 25%;
+         display: block
+      }
+
+      .me span {
+         position: absolute;
+         left: 0;
+         right: 0;
+         bottom: 0;
+         background: rgba(0, 0, 0, .72);
+         color: #fff;
+         font-size: 13px;
+         padding: 4px 8px
+      }
+
+      .step {
+         margin-top: 18px;
+         scroll-margin-top: 12px
+      }
+
+      .step+.step {
+         margin-top: 26px;
+         padding-top: 22px;
+         border-top: 1px dashed var(--line)
+      }
+
+      h3 {
+         font-size: clamp(19px, 2.4vw, 23px);
+         display: flex;
+         gap: 10px;
+         align-items: center;
+         flex-wrap: wrap
+      }
+
+      h3 i {
+         font-style: normal;
+         width: 30px;
+         height: 30px;
+         border-radius: 50%;
+         background: var(--ink);
+         color: var(--card);
+         display: grid;
+         place-content: center;
+         font-size: 16px;
+         flex: none
+      }
+
+      .os {
+         display: grid;
+         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+         gap: 12px;
+         margin-top: 12px
+      }
+
+      .o {
+         appearance: none;
+         padding: 0;
+         border: 3px solid transparent;
+         border-radius: 12px;
+         overflow: hidden;
+         aspect-ratio: 3/4;
+         position: relative;
+         cursor: pointer;
+         background: var(--line);
+         transition: opacity .2s
+      }
+
+      .o:focus-visible {
+         outline: 3px solid var(--mintd);
+         outline-offset: 3px
+      }
+
+      .o[aria-pressed=true] {
+         border-color: var(--mintd)
+      }
+
+      .os.has .o[aria-pressed=false] {
+         opacity: .45
+      }
+
+      .o .c {
+         position: absolute;
+         right: 8px;
+         top: 8px;
+         width: 36px;
+         height: 36px;
+         border-radius: 50%;
+         background: rgba(255, 255, 255, .92);
+         border: 2px solid #0b0b0b;
+         display: grid;
+         place-content: center;
+         font-weight: 700;
+         color: #0b0b0b
+      }
+
+      .o[aria-pressed=true] .c {
+         background: var(--mint)
+      }
+
+      .o[aria-pressed=true] .c::after {
+         content: "✓"
+      }
+
+      .bar {
+         position: fixed;
+         left: 0;
+         right: 0;
+         bottom: 0;
+         background: #0b0b0b;
+         color: #fff;
+         padding: 12px max(5vw, 16px) max(12px, env(safe-area-inset-bottom));
+         display: flex;
+         gap: 12px;
+         align-items: center;
+         flex-wrap: wrap;
+         justify-content: center;
+         z-index: 5
+      }
+
+      .bar .n {
+         font-family: "Space Grotesk", sans-serif;
+         font-size: 18px;
+         margin-right: auto
+      }
+
+      .trk {
+         width: 100%;
+         height: 6px;
+         background: #333;
+         border-radius: 3px;
+         overflow: hidden;
+         order: -1
+      }
+
+      .trk i {
+         display: block;
+         height: 100%;
+         width: 0;
+         background: var(--mint);
+         transition: width .3s
+      }
+
+      .btn {
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         border: 0;
+         border-radius: 10px;
+         padding: 0 22px;
+         min-height: 50px;
+         font: 600 16px Inter, sans-serif;
+         cursor: pointer;
+         text-decoration: none
+      }
+
+      .btn.p {
+         background: var(--mint);
+         color: #0b0b0b
+      }
+
+      .btn.go {
+         background: var(--amb);
+         color: #0b0b0b
+      }
+
+      .btn:focus-visible {
+         outline: 3px solid #fff;
+         outline-offset: 2px
+      }
+
+      @media(prefers-reduced-motion:reduce) {
+
+         .o,
+         .trk i {
+            transition: none
+         }
+      }
+
+      @media(max-width:560px) {
+         .g {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px
+         }
+
+         .me {
+            width: 120px;
+            aspect-ratio: 1
+         }
+
+         .os {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+         }
+
+         .bar .n {
+            width: 100%;
+            text-align: center;
+            margin: 0
+         }
+
+         .bar .btn {
+            width: 100%
+         }
+      }
+   </style>
+</head>
+
+<body>
+   <header class="top">
+      <div>
+         <h1>Com quem se parece? Segundo a Inteligência Artificial</h1>
+      </div>
+   </header>
+   <main id="list"></main>
+   <div class="bar">
+      <div class="trk"><i id="trk"></i></div><span class="n" id="cnt"></span><button class="btn go" id="go"
+         type="button"></button><a class="btn p" id="send" href="#" target="_blank" rel="noopener">Enviar escolhas pelo
+         WhatsApp</a>
+   </div>
+   <script>
+      {
+         // Coloque aqui o seu WhatsApp com DDI e DDD, só números (ex.: '5561999998888').
+         // Deixando vazio, o gerente escolhe o contato na hora de enviar.
+         const WHATSAPP = '5561999582300';
+         const P = [{ "id": "p01", "name": "Augusto (Guto)", "self": [{ "img": "img/p01-s1.jpg", "file": "Augusto 2.jpg" }], "opts": [{ "img": "img/p01-o1.jpg", "file": "opcao1-Maradona jovem.jpg" }, { "img": "img/p01-o2.jpg", "file": "opcao2-Fabiano Cesar Menotti.png" }] }, { "id": "p02", "name": "Dona Vera", "self": [{ "img": "img/p02-s1.jpg", "file": "2.jpg" }], "opts": [{ "img": "img/p02-o1.jpg", "file": "opcao1.png" }, { "img": "img/p02-o2.jpg", "file": "opcao2.png" }, { "img": "img/p02-o3.jpg", "file": "opcao3.jpg" }] }, { "id": "p03", "name": "Eliane", "self": [{ "img": "img/p03-s1.jpg", "file": "Eliane.jpg" }], "opts": [{ "img": "img/p03-o1.jpg", "file": "dira-paes-h56viwls.webp" }] }, { "id": "p04", "name": "Jackson de Toni", "self": [{ "img": "img/p04-s1.jpg", "file": "1-JACKSON DE TONI.png" }, { "img": "img/p04-s2.jpg", "file": "2-formato p autores 13.png" }], "opts": [{ "img": "img/p04-o1.jpg", "file": "opcao1-000_32MD3P7.webp" }, { "img": "img/p04-o2.jpg", "file": "opcao2-images-1.jpg" }] }, { "id": "p05", "name": "Jéssica", "self": [{ "img": "img/p05-s1.jpg", "file": "Jess 1.jpg" }], "opts": [{ "img": "img/p05-o1.jpg", "file": "opcao1.webp" }, { "img": "img/p05-o2.jpg", "file": "opcao2.jpg" }, { "img": "img/p05-o3.jpg", "file": "opcao3.png" }] }, { "id": "p06", "name": "Leandro", "self": [{ "img": "img/p06-s1.jpg", "file": "Leandro 4.jpg" }], "opts": [{ "img": "img/p06-o1.jpg", "file": "opcao1-450_1000.jpg" }, { "img": "img/p06-o2.jpg", "file": "opcao2-download.jpg" }, { "img": "img/p06-o3.jpg", "file": "opcao3-rodrigo lombardi.jpg" }, { "img": "img/p06-o4.jpg", "file": "opcao4-5qHNjhtjMD4YWH3UP0rm4tKwxCL.webp" }] }, { "id": "p07", "name": "Neide", "self": [{ "img": "img/p07-s1.jpg", "file": "Neide.jpg" }], "opts": [{ "img": "img/p07-o1.jpg", "file": "opcao1.jpg" }, { "img": "img/p07-o2.jpg", "file": "opcao2.png" }] }, { "id": "p08", "name": "Nikolas", "self": [{ "img": "img/p08-s1.jpg", "file": "Nikolas-01.png" }], "opts": [{ "img": "img/p08-o1.jpg", "file": "opcao1.jpg" }, { "img": "img/p08-o2.jpg", "file": "opcao2.webp" }] }, { "id": "p09", "name": "Olavo", "self": [{ "img": "img/p09-s1.jpg", "file": "Olavo-01.png" }], "opts": [{ "img": "img/p09-o1.jpg", "file": "opcao1-6a998114.jpg" }, { "img": "img/p09-o2.jpg", "file": "opcao2-0985270.jpg" }, { "img": "img/p09-o3.jpg", "file": "opcao3-images.jpg" }, { "img": "img/p09-o4.jpg", "file": "opcao4-marcelo-tas.jpg" }] }, { "id": "p10", "name": "Olmo", "self": [{ "img": "img/p10-s1.jpg", "file": "Olmo-01.png" }], "opts": [{ "img": "img/p10-o1.jpg", "file": "opcao1-images.jpg" }, { "img": "img/p10-o2.jpg", "file": "opcao2-Marcelo Cerrado.jpg" }, { "img": "img/p10-o3.jpg", "file": "opcao3-serlin.webp" }, { "img": "img/p10-o4.jpg", "file": "opcao4-olmo.webp" }] }, { "id": "p11", "name": "Randall", "self": [{ "img": "img/p11-s1.jpg", "file": "Randall 1.jpg" }], "opts": [{ "img": "img/p11-o1.jpg", "file": "716o0qScKpL.jpg" }] }, { "id": "p12", "name": "Ricardo", "self": [{ "img": "img/p12-s1.jpg", "file": "Ricardo 2.jpg" }], "opts": [{ "img": "img/p12-o1.jpg", "file": "Captura 20.38.30.png" }] }, { "id": "p13", "name": "Ronaldo", "self": [{ "img": "img/p13-s1.jpg", "file": "Ronaldo_2.png" }], "opts": [{ "img": "img/p13-o1.jpg", "file": "Cafu.webp" }] }, { "id": "p14", "name": "Samy", "self": [{ "img": "img/p14-s1.jpg", "file": "SAMY 4.jpg" }], "opts": [{ "img": "img/p14-o1.jpg", "file": "opcao1-Danny DeVito.jpg" }, { "img": "img/p14-o2.jpg", "file": "opcao2-galvao.webp" }, { "img": "img/p14-o3.jpg", "file": "opcao3-images.jpg" }, { "img": "img/p14-o4.jpg", "file": "opcao4-galvao-livro.jpg" }] }, { "id": "p15", "name": "Sérgio", "self": [{ "img": "img/p15-s1.jpg", "file": "Sergio 1.jpg" }], "opts": [{ "img": "img/p15-o1.jpg", "file": "7f363d58.jpg" }] }, { "id": "p16", "name": "Talita", "self": [{ "img": "img/p16-s1.jpg", "file": "Talita 4.jpg" }], "opts": [{ "img": "img/p16-o1.jpg", "file": "01_0bc7c0.webp" }] }, { "id": "p17", "name": "Vandete", "self": [{ "img": "img/p17-s1.jpg", "file": "Vandete 5.jpg" }], "opts": [{ "img": "img/p17-o1.jpg", "file": "ESCOLHIDA.jpg" }] }];
+         try { ['iasosia-simples-v1', 'iasosia-simples-v2'].forEach(k => localStorage.removeItem(k)) } catch (e) { }
+         const st = {};
+         P.forEach(p => { st[p.id] = { opt: null, self: p.self.length === 1 ? 0 : null } });
+         const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+         const first = n => n.split(' (')[0];
+         const done = p => st[p.id].opt != null && st[p.id].self != null;
+         const tiles = (p, k, label) => `<div class="os" data-p="${p.id}" data-k="${k}">${p[k].map((x, j) => `<button type="button" class="o" data-j="${j}" aria-pressed="false" aria-label="${label} ${j + 1}"><img src="${x.img}" alt="" loading="lazy"><span class="c"></span></button>`).join('')}</div>`;
+         const one = p => p.opts.length === 1 ? '<p class="hint">Só tem uma opção: toque nela para confirmar.</p>' : '<p class="hint">Toque na foto escolhida.</p>';
+         document.getElementById('list').innerHTML = P.map((p, i) => {
+            const n = esc(first(p.name));
+            const head = `<div class="meta"><span>Pessoa ${i + 1} de ${P.length}</span><span class="st no" id="st-${p.id}">Falta escolher</span></div>`;
+            if (p.self.length > 1) return `<article class="card" id="c-${p.id}">${head}<h2><b>${n}</b></h2>
+<div class="step"><h3><i>1</i>Qual foto de <b>${n}</b> vai entrar?</h3>${tiles(p, 'self', 'Foto do colaborador')}</div>
+<div class="step"><h3><i>2</i>Com quem <b>${n}</b> se parece?</h3>${one(p)}${tiles(p, 'opts', 'Famoso')}</div></article>`;
+            return `<article class="card" id="c-${p.id}">${head}<h2>Com quem <b>${n}</b> se parece?</h2>${one(p)}
+<div class="g"><div class="me"><img src="${p.self[0].img}" alt="Foto de ${n}"><span>${n}</span></div>${tiles(p, 'opts', 'Famoso')}</div></article>`
+         }).join('');
+         const text = () => 'Escolhas da dinâmica "Com quem se parece? Segundo a Inteligência Artificial":\n' + P.map((p, i) => { const s = st[p.id]; return `${i + 1}. ${p.name}: ${s.opt == null ? 'não escolhido' : 'famoso ' + (s.opt + 1) + ' (' + p.opts[s.opt].file + ')'}${p.self.length > 1 ? (s.self == null ? ', foto dele não escolhida' : ', foto dele ' + (s.self + 1) + ' (' + p.self[s.self].file + ')') : ''}` }).join('\n');
+         function upd() {
+            const n = P.filter(done).length, left = P.length - n;
+            document.getElementById('cnt').textContent = left ? `${n} de ${P.length} escolhidos` : 'Tudo escolhido!';
+            document.getElementById('trk').style.width = (n / P.length * 100) + '%';
+            P.forEach(p => { const d = done(p), e = document.getElementById('st-' + p.id); e.className = 'st ' + (d ? 'ok' : 'no'); e.textContent = d ? '✓ Escolhido' : 'Falta escolher'; document.getElementById('c-' + p.id).classList.toggle('ok', d) });
+            const go = document.getElementById('go'), send = document.getElementById('send'); go.hidden = !left; send.hidden = !!left;
+            go.textContent = left === 1 ? 'Falta 1: ir para ele' : `Faltam ${left}: ir para o próximo`;
+            send.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text());
+         }
+         const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+         const jump = p => document.getElementById('c-' + p.id).scrollIntoView({ behavior: smooth(), block: 'start' });
+         document.getElementById('list').addEventListener('click', e => {
+            const b = e.target.closest('.o'); if (!b) return; const g = b.parentElement, p = P.find(x => x.id === g.dataset.p);
+            st[p.id][g.dataset.k === 'opts' ? 'opt' : 'self'] = +b.dataset.j; g.classList.add('has'); g.querySelectorAll('.o').forEach(x => x.setAttribute('aria-pressed', x === b)); upd();
+            if (done(p)) { const i = P.indexOf(p), nx = [...P.slice(i + 1), ...P.slice(0, i)].find(x => !done(x)); if (nx) setTimeout(() => jump(nx), 500); }
+            else if (g.dataset.k === 'self') { const s2 = g.closest('.step').nextElementSibling; if (s2) setTimeout(() => s2.scrollIntoView({ behavior: smooth(), block: 'start' }), 350); }
+         });
+         document.getElementById('go').addEventListener('click', () => { const nx = P.find(x => !done(x)); if (nx) jump(nx); });
+         upd();
+      }
+   </script>
+</body>
+
+</html>
